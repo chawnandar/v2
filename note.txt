@@ -1,0 +1,18 @@
+--olive-bg: ;
+--olive-stem: ;
+--olive-grass: ;
+--blue-lake: #d2fff0;
+--blue-lake: #bcefff ;
+--blue-lake-splash: #e3fbf7;
+--brown-tree: ;
+--olive-green-dark: #535e40;
+--olive-green-dartk-txt: #55583b;
+--olive-green-md-gradient: #6d7750;
+--olive-green-md-land: #777b4b;
+--olive-green-md-gradient: #85845a;
+--olive-yellow-md: #b9a86f;
+--olive-grass: #9b9c51;
+
+--olive-yellow-pale: #f8f0d9 ;
+--olive-yellow-pale-bg: #fff1cf;
+pebble: #85834e, #e2cd91, #bea970
