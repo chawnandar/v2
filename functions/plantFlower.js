@@ -1148,13 +1148,13 @@ export function createFlower({
 
     // petalMesh.scale.setScalar(0.001);
     // Start at center, or restore its full position
-petalMesh.position.set(
-  isRestoring ? targetX : 0,
-  0.8,
-  isRestoring ? targetZ : 0
-);
+    petalMesh.position.set(
+      isRestoring ? targetX : 0,
+      0.8,
+      isRestoring ? targetZ : 0,
+    );
 
-petalMesh.scale.setScalar(isRestoring ? 1 : 0.001);
+    petalMesh.scale.setScalar(isRestoring ? 1 : 0.001);
 
     petals.add(petalMesh);
 
@@ -1177,24 +1177,21 @@ petalMesh.scale.setScalar(isRestoring ? 1 : 0.001);
   //   soulGroup.position.z + Math.sin(angle) * distance,
   // );
   // FLOWER POSITION
-if (position) {
-  // Restore saved position
-  flowerPlant.position.set(
-    position.x,
-    position.y,
-    position.z
-  );
-} else {
-  // Generate a new position around the soul
-  const angle = Math.random() * Math.PI * 2;
-  const distance = 1.2 + Math.random() * 0.8;
+  if (position) {
+    // Restore saved position
+    flowerPlant.position.set(position.x, position.y, position.z);
+  } else {
+    // Generate a new position around the soul
+    const angle = Math.random() * Math.PI * 2;
+    // const distance = 1.2 + Math.random() * 0.8;
+    const distance = 3 + Math.random() * 0.8;
 
-  flowerPlant.position.set(
-    soulGroup.position.x + Math.cos(angle) * distance,
-    0,
-    soulGroup.position.z + Math.sin(angle) * distance
-  );
-}
+    flowerPlant.position.set(
+      soulGroup.position.x + Math.cos(angle) * distance,
+      0,
+      soulGroup.position.z + Math.sin(angle) * distance,
+    );
+  }
 
   // ADD TO SCENE
   flowerPlant.add(stemMesh, petals);
@@ -1214,28 +1211,28 @@ if (position) {
 
   // plantedFlowers.push(flowerPlant);
   // FLOWER DATA
-flowerPlant.userData = {
-  name: messageTo,
-  message,
-  messageTo,
-  userName,
-  soulColor,
-  flowerColor,
+  flowerPlant.userData = {
+    name: messageTo,
+    message,
+    messageTo,
+    userName,
+    soulColor,
+    flowerColor,
 
-  stemMesh,
-  petalMeshes,
-  petalTargets,
+    stemMesh,
+    petalMeshes,
+    petalTargets,
 
-  growing: !isRestoring,
-  growProgress: isRestoring ? 1 : 0,
-};
-plantedFlowers.push(flowerPlant);
+    growing: !isRestoring,
+    growProgress: isRestoring ? 1 : 0,
+  };
+  plantedFlowers.push(flowerPlant);
 
-if (!isRestoring) {
-  createPlantSparkles();
-}
+  if (!isRestoring) {
+    createPlantSparkles();
+  }
 
-return flowerPlant;
+  return flowerPlant;
 
   // SPARKLE THE WHOLE ENVIRONMENT
   createPlantSparkles();

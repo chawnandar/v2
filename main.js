@@ -37,7 +37,7 @@ btn_wander.addEventListener("click", () => {
     }
     //ambient
     const bgAmbient = document.querySelector("#bgAmbient");
-    bgAmbient.volume = 0.3;
+    bgAmbient.volume = 0.1;
     bgAmbient.play().catch((error) => {
       console.log("Audio playback could not start:", error);
     });
@@ -70,6 +70,7 @@ import {
 // import { testDatabase } from "./src/database/flowerDatabase.js";
 // testDatabase();
 import { saveFlower, getFlowers } from "./src/database/flowerDatabase.js";
+// import { createElement } from "react";
 
 //    ------------------------01 SCENE & 02 CAMERA & RENDERER------------------------
 
@@ -95,6 +96,10 @@ camera.position.set(0, 15, 20);
 const cameraOffset = new THREE.Vector3(0, 14, 18);
 // const cameraOffset = new THREE.Vector3(0, 140, 18);
 const cameraTarget = new THREE.Vector3();
+const listener = new THREE.AudioListener();
+
+camera.add(listener);
+
 //LIGHTING
 
 scene.add(new THREE.AmbientLight(0xffe8c2, 1.5));
@@ -177,7 +182,17 @@ window.addEventListener("blur", () => {
 });
 
 const playerSpeed = 7;
-const worldLimit = 44;
+const worldLimit = 60;
+const gardenLimit = 44;
+const messageDiv = document.createElement("div");
+garden.appendChild(messageDiv);
+function messageToPlayer() {
+  messageDiv.textContent =
+    "The farther I wander from yesterday, the softer its echoes become.";
+  messageDiv.classList.add("messageToPlayer");
+}
+
+// const worldLimit = 44;
 
 function movePlayer(delta) {
   let mx = 0,
@@ -213,7 +228,23 @@ createLand();
 // createOtherSouls();
 // ------------------------09 FLOWER WITH SOUND------------------------
 
-createFlowerWithSound();
+// createFlowerWithSound();
+// createFlowerWithSound(listener);
+const flowerSounds = createFlowerWithSound(listener);
+function checkFlowerSounds() {
+  flowerSounds.forEach(({ flower, sound }) => {
+    const distance = soulGroup.position.distanceTo(flower.position);
+
+    if (
+      distance < 2 &&
+      sound.buffer &&
+      !sound.isPlaying &&
+      listener.context.state === "running"
+    ) {
+      sound.play();
+    }
+  });
+}
 console.log(flowerPosition);
 
 async function loadSavedFlowers() {
@@ -365,7 +396,8 @@ composer.addPass(new RenderPass(scene, camera));
 const bloom = new UnrealBloomPass(
   new THREE.Vector2(w, h),
   // 1.15, // strength
-  0.5,
+  // 0.5,
+  0.3,
   0.65, // radius
   0.72, // threshold
 );
@@ -374,8 +406,6 @@ const clock = new THREE.Clock();
 
 //waterfall sound detect
 const detectionDistance = 18;
-const listener = new THREE.AudioListener();
-camera.add(listener);
 
 const waterSound = new THREE.Audio(listener);
 
@@ -434,6 +464,18 @@ function animate() {
     if (waterSound.isPlaying) {
       waterSound.stop();
     }
+  }
+  //flower sound
+  checkFlowerSounds();
+
+  //message to player
+  if (
+    Math.abs(soulGroup.position.x) > gardenLimit ||
+    Math.abs(soulGroup.position.z) > gardenLimit
+  ) {
+    messageToPlayer();
+  } else {
+    messageDiv.textContent = "";
   }
 
   // renderer.render(scene, camera);

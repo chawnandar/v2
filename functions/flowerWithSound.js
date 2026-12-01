@@ -169,23 +169,77 @@
 //   };
 // }
 
+// import * as THREE from "three";
+// import { scene } from "../main.js";
+// export const flowerPosition = [
+//     [2, 3],
+//     [4,7],
+//     [8, 6]
+//   ];
+// export function createFlowerWithSound() {
+//   const flowerGeometry = new THREE.SphereGeometry(0.08, 8, 8);
+
+//   const flowerMaterial = new THREE.MeshBasicMaterial({
+//     // color: 0xffd777,
+//     color: 0x11ff111,
+//     toneMapped: false,
+//   });
+
+//   // // Create one flower
+//   function createFlower() {
+//     const flower = new THREE.Group();
+
+//     for (let p = 0; p < 5; p++) {
+//       const petal = new THREE.Mesh(flowerGeometry, flowerMaterial);
+
+//       const angle = (p / 5) * Math.PI * 2;
+
+//       petal.position.set(Math.cos(angle) * 0.13, 0, Math.sin(angle) * 0.13);
+
+//       flower.add(petal);
+//     }
+//     return flower;
+//   }
+
+//   // for (let f = 0; f < flowerPosition.length; f++) {
+//   //   console.log(flowerPosition[f]);
+//   // }
+//   console.log(`arrLength:` + flowerPosition.length);
+//   flowerPosition.forEach(([x, z]) => {
+//     const flower = createFlower();
+//     flower.position.set(x, 0, z);
+//     scene.add(flower);
+//   });
+// }
+
 import * as THREE from "three";
 import { scene } from "../main.js";
+
 export const flowerPosition = [
-    [2, 3],
-    [4,7],
-    [8, 6]
-  ];
-export function createFlowerWithSound() {
+  [-42, 3],
+  [-44, 10],
+  [-45, 20],
+];
+
+export function createFlowerWithSound(listener) {
   const flowerGeometry = new THREE.SphereGeometry(0.08, 8, 8);
 
   const flowerMaterial = new THREE.MeshBasicMaterial({
-    // color: 0xffd777,
-    color: 0x11ff111,
+    // color: 0x11ff11,
+    color: 0xe2e3ff ,
     toneMapped: false,
   });
 
-  // // Create one flower
+  const audioLoader = new THREE.AudioLoader();
+
+  const soundFiles = [
+    "src/audio/meow.mp3",
+    "src/audio/notification.mp3",
+    "src/audio/conversation.mp3",
+  ];
+
+  const flowers = [];
+
   function createFlower() {
     const flower = new THREE.Group();
 
@@ -198,16 +252,35 @@ export function createFlowerWithSound() {
 
       flower.add(petal);
     }
+    flower.scale.setScalar(2);
+
     return flower;
   }
-  
-  // for (let f = 0; f < flowerPosition.length; f++) {
-  //   console.log(flowerPosition[f]);
-  // }
-  console.log(`arrLength:` + flowerPosition.length);
-  flowerPosition.forEach(([x, z]) => {
+
+  flowerPosition.forEach(([x, z], index) => {
     const flower = createFlower();
+
     flower.position.set(x, 0, z);
+
+    // Create positional audio
+    const sound = new THREE.PositionalAudio(listener);
+
+    // sound.setRefDistance(2);
+    sound.setRefDistance(6);
+    sound.setVolume(1);
+    sound.setLoop(false);
+
+    flower.add(sound);
+
+    // Load the corresponding sound
+    audioLoader.load(soundFiles[index], (buffer) => {
+      sound.setBuffer(buffer);
+    });
+
     scene.add(flower);
+
+    flowers.push({ flower, sound });
   });
+
+  return flowers;
 }

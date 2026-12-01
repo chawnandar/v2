@@ -15,4 +15,4 @@
 
 --olive-yellow-pale: #f8f0d9 ;
 --olive-yellow-pale-bg: #fff1cf;
-pebble: #85834e, #e2cd91, #bea970
+pebble: #85834e, #e2cd91, #bea970, #e2e3ff 

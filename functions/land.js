@@ -90,8 +90,11 @@ export function createLand() {
 
   const groundMaterial = new THREE.ShaderMaterial({
     uniforms: {
-      baseColor: { value: new THREE.Color("#85834e") },
+      // baseColor: { value: new THREE.Color("#78763b") },
+      // baseColor: { value: new THREE.Color("#716e14") },
+      baseColor: { value: new THREE.Color("#797630") },
       lightColor: { value: new THREE.Color("#b9a05b") },
+      // lightColor: { value: new THREE.Color("#9a823f") },
       darkColor: { value: new THREE.Color("#45512e") },
     },
 
@@ -215,7 +218,7 @@ export function createLand() {
 
   const ground = new THREE.Mesh(
     new THREE.PlaneGeometry(220, 220),
-    groundMaterial
+    groundMaterial,
   );
 
   ground.rotation.x = -Math.PI / 2;
