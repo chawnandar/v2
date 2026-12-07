@@ -217,7 +217,8 @@ export function createLand() {
   });
 
   const ground = new THREE.Mesh(
-    new THREE.PlaneGeometry(220, 220),
+    // new THREE.PlaneGeometry(220, 220),
+    new THREE.PlaneGeometry(300, 300),
     groundMaterial,
   );
 

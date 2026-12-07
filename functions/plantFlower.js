@@ -1262,6 +1262,9 @@ function getTooltip() {
     pointerEvents: "none",
     whiteSpace: "pre-line",
     textAlign: "center",
+    maxWidth: "clamp(14rem, 22vw, 26rem)",
+  overflowWrap: "break-word",
+
   });
 
   return tooltip;

@@ -70,6 +70,7 @@ import {
 // import { testDatabase } from "./src/database/flowerDatabase.js";
 // testDatabase();
 import { saveFlower, getFlowers } from "./src/database/flowerDatabase.js";
+// import { createOtherSouls } from "./functions/otherSouls.js";
 // import { createElement } from "react";
 
 //    ------------------------01 SCENE & 02 CAMERA & RENDERER------------------------
@@ -231,17 +232,32 @@ createLand();
 // createFlowerWithSound();
 // createFlowerWithSound(listener);
 const flowerSounds = createFlowerWithSound(listener);
+const flowerMessageDistance = 4; // how close before the message appears
+let flowerMessage = "";
 function checkFlowerSounds() {
-  flowerSounds.forEach(({ flower, sound }) => {
+  flowerMessage = "";
+  let nearest = flowerMessageDistance;
+  flowerSounds.forEach((item) => {
+    const { flower, sound, storyMessage } = item;
     const distance = soulGroup.position.distanceTo(flower.position);
+    if (distance < nearest) {
+      nearest = distance;
+      flowerMessage = storyMessage;
+    }
 
     if (
       distance < 2 &&
       sound.buffer &&
       !sound.isPlaying &&
+      !item.played &&
       listener.context.state === "running"
     ) {
       sound.play();
+      item.played = true;
+    }
+    // player walked away, so allow the sound to play again next time
+    if (distance > 3) {
+      item.played = false;
     }
   });
 }
@@ -286,7 +302,7 @@ loadSavedFlowers();
 //   ambientSound.setVolume(0.3)
 // })
 
-//    ------------------------0? PLANT MEMORY FLOWER  ------------------------
+//    ------------------------11 PLANT MEMORY FLOWER  ------------------------
 const btn_plantMain = document.querySelector(".btn_plantMain");
 const message = document.querySelector(".message");
 const userMemoryName = document.querySelector(".btn_userMemoryName");
@@ -363,19 +379,22 @@ btn_plant.addEventListener("click", async () => {
       z: flower.position.z,
     },
   });
-
-  if (!savedFlower) {
-    txt_warnPlant.textContent = "Could not save memory";
-    return;
-  }
+  // because the message div still appear after click
+  // if (!savedFlower) {
+  //   txt_warnPlant.textContent = "Could not save memory";
+  //   return;
+  // }
 
   // 3. Clear the inputs
-  userMemoryName.value = "";
-  messageFromUser.value = "";
+  // userMemoryName.value = "";
+  // messageFromUser.value = "";
 
-  txt_warnPlant.textContent = "";
+  // txt_warnPlant.textContent = "";
   message.classList.toggle("active");
 });
+
+//    ------------------------12 OTHER SOULS ------------------------
+// const otherSouls = createOtherSouls();
 
 //    ------------------------03 RENDER ------------------------
 renderer.setSize(w, h);
@@ -416,6 +435,7 @@ audioLoader.load("src/audio/water_stream.wav", (buffer) => {
   waterSound.setLoop(true);
   waterSound.setVolume(0.5);
 });
+//----------------zoo,
 
 function animate() {
   requestAnimationFrame(animate);
@@ -469,7 +489,10 @@ function animate() {
   checkFlowerSounds();
 
   //message to player
-  if (
+  if (flowerMessage) {
+    messageDiv.textContent = flowerMessage;
+    messageDiv.classList.add("messageToPlayer");
+  } else if (
     Math.abs(soulGroup.position.x) > gardenLimit ||
     Math.abs(soulGroup.position.z) > gardenLimit
   ) {
@@ -477,7 +500,12 @@ function animate() {
   } else {
     messageDiv.textContent = "";
   }
-
+  //other souls
+  // otherSouls.forEach((s) => {
+  // s.position.y = 1 + Math.sin(time * 2.2) * 0.12;
+  // console.log(s);
+  // });
+  // othersoulGp.position.y = 1 + Math.sin(time * 2.2) * 0.12;
   // renderer.render(scene, camera);
   composer.render();
 }

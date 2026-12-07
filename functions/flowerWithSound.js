@@ -219,6 +219,8 @@ export const flowerPosition = [
   [-42, 3],
   [-44, 10],
   [-45, 20],
+  [-43, 15],
+  [-44, 5],
 ];
 
 export function createFlowerWithSound(listener) {
@@ -226,18 +228,26 @@ export function createFlowerWithSound(listener) {
 
   const flowerMaterial = new THREE.MeshBasicMaterial({
     // color: 0x11ff11,
-    color: 0xe2e3ff ,
+    color: 0xe2e3ff,
     toneMapped: false,
   });
 
   const audioLoader = new THREE.AudioLoader();
 
   const soundFiles = [
+    "src/audio/dad.mp3",
+    "src/audio/book.mp3",
+    "src/audio/cooking.mp3",
+    "src/audio/mom.mp3",
     "src/audio/meow.mp3",
-    "src/audio/notification.mp3",
-    "src/audio/conversation.mp3",
   ];
-
+  const messageArr = [
+    "I remember the sound of the door opening when Dad came home from work, carrying food in his hands. He would bring something home almost every time. He never said much, and I never really asked why. I guess I grew up understanding that food was his way of saying he loved me.",
+    "There was a little wooden book-rental shop in my hometown where I spent so many afternoons. I remember the smell of old pages, the quiet atmosphere, and the gentle breeze coming through the trees. Sometimes, I could hear the owner cutting and sewing fabric covers for new books. Every month, new arrivals gave me another reason to come back. I always looked forward to those little discoveries.",
+    "I stood in the kitchen, chopping tomatoes, onions, and garlic, preparing the eggs and rice. One by one, I added everything to the pan, listening to the ingredients sizzle as I fried the rice. When I finally tasted it, it was good. A little different from the way Dad taught me, but good enough to make being away from home feel a little easier.",
+    "I could hear Mom scolding me from outside my room. Sometimes, I just wished she would leave me alone. Now, my room is so quiet that I can even hear water dripping from the tap. Funny how I used to wish for silence, only to feel differently when that wish finally came true.",
+    "It was during COVID. One day, a strange mother cat appeared outside our house. I didn't know her, so I did what I always did — I meowed at her. To my surprise, she meowed back and came closer. I gave her some food. The next morning, she returned with one kitten. The day after, another. Before I knew it, I had a little family of cats. Who knew a simple meow could bring so much into my life?",
+  ];
   const flowers = [];
 
   function createFlower() {
@@ -271,6 +281,7 @@ export function createFlowerWithSound(listener) {
     sound.setLoop(false);
 
     flower.add(sound);
+    //message
 
     // Load the corresponding sound
     audioLoader.load(soundFiles[index], (buffer) => {
@@ -279,7 +290,8 @@ export function createFlowerWithSound(listener) {
 
     scene.add(flower);
 
-    flowers.push({ flower, sound });
+    // flowers.push({ flower, sound });
+    flowers.push({ flower, sound, storyMessage: messageArr[index] });
   });
 
   return flowers;

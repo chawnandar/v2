@@ -24,6 +24,17 @@
     </script>
   </head>
   <body>
+    <!------------ Screen restriction ------------>
+    <div class="screen_restriction">
+      <p>
+        This experience is designed for larger screens. Please visit on a laptop
+        or desktop.
+      </p>
+    </div>
+
+    <div class="website_content">
+      <!-- Your website -->
+    </div>
     <!------------ NAV ------------>
 
     <section class="sec_nav">
@@ -32,7 +43,7 @@
         <div>
           <ul>
             <li><a href="index.html">HOME</a></li>
-            <li><a href="about.html">ABOUT</a></li>
+            <!-- <li><a href="about.html">ABOUT</a></li> -->
           </ul>
         </div>
       </nav>
@@ -42,7 +53,7 @@
     <section id="home" class="sec_home page active">
       <h1>
         <span style="letter-spacing: 0.3rem">MEMORY GARDEN</span> <br /><span
-          style="font-size:2rem"
+          style="font-size: 2rem"
           >for the little souls</span
         >
       </h1>
@@ -54,7 +65,7 @@
     </section>
 
     <!------------ PROFILE ------------>
-    <section id="profile" class="sec_profile page ">
+    <section id="profile" class="sec_profile page">
       <p>Your Soul Name</p>
       <input type="text" name="" id="btnName" class="btn btn_name" />
       <p
@@ -66,7 +77,10 @@
           font-size: var(--text-sm);
         "
       ></p>
-      <p style="margin-top: 3rem">Choose Your Soul Color</p>
+      <p style="margin-top: 3rem">
+        Choose Your Soul Color<br />"The lighter your soul, the brighter it
+        glows."
+      </p>
       <div class="soul_color btn_color">
         <input type="color" name="" id="btnColor" class="btn btn_color" />
       </div>
@@ -88,8 +102,11 @@
         <div class="message">
           <p>Plant your memory</p>
           <p>
-            A name, a little story, or something you never got to say. The
-            Garden will keep it safe.
+            <!-- A name, a little story, or something you never got to say. The
+            Garden will keep it safe. -->
+            A moment, an experience, or something you find yourself revisiting
+            or something you've always wanted to say. The Garden will keep it
+            safe.
           </p>
           <input
             type="text"
@@ -101,9 +118,10 @@
             name=""
             id="messageFromUser"
             placeholder="Write your little memory here ..."
-            maxlength="180"
+            maxlength="200"
           ></textarea>
-          <p class="txt_warn txt_warnPlant"></p>
+
+          <p>Choose the flower color</p>
           <input type="color" name="" id="" class="flowerColor" />
           <button class="btn btn_plant">Plant My Memory</button>
         </div>

@@ -126,3 +126,41 @@
 //   // Other souls
 //   updateOtherSouls(delta, time);
 // }
+
+import * as THREE from "three";
+import { scene } from "../main.js";
+
+export function createOtherSouls() {
+  const otherSoulColor = [
+    0xffd5a1, 0xf6c6d9, 0xb8d8cf, 0xd8c7ff, 0xffe8a6, 0xc6d5ff,
+  ];
+  const otherSoulGroup = [];
+  //limited distance on land
+  //wander around
+  for (let s = 0; s < 6; s++) {
+    const othersoulGp = new THREE.Group();
+    const othersoulGeo = new THREE.SphereGeometry(0.35, 24, 24);
+    const othersoulMaterial = new THREE.MeshStandardMaterial({
+      color: otherSoulColor[s],
+    });
+    const othersoul = new THREE.Mesh(othersoulGeo, othersoulMaterial);
+    const glowOthersoulGeo = new THREE.SphereGeometry(0.35* 1.7, 20, 20);
+    const glowOthersoulMat = new THREE.MeshBasicMaterial({
+      color: otherSoulColor[s],
+      transparent: true,
+      opacity: 0.18,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    });
+    const glowOthersoul = new THREE.Mesh(glowOthersoulGeo, glowOthersoulMat);
+    othersoulGp.add(othersoul, glowOthersoul);
+    // Random starting position
+    othersoulGp.position.set(Math.random() * 6- 3, 1, Math.random() * 6 - 3);
+    scene.add(othersoulGp);
+    otherSoulGroup.push(othersoulGp);
+    
+  }
+  return otherSoulGroup;
+  
+  //near player -> text
+}
